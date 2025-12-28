@@ -6,3 +6,12 @@ Quick start guide:
    make
 
 For any more detailed instructions, see http://ipxe.org
+
+Building with embedding script:
+
+   cp ./embed_scripts/smartchain.ipxe ./src
+   cd ./src
+   make efionly EMBED=smartchain.ipxe
+   ls -lash ./bin-x86_64-efi/ipxe.efi
+
+Happy hacking the OpenStack boot switch. mitroko
