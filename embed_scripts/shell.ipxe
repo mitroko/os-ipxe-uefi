@@ -1,0 +1,10 @@
+#!ipxe
+
+echo
+echo UEFI iPXE shell loader by Dzmitry Stemkouski (c) Mirantis. 2023.
+
+:loop
+shell
+
+echo Retrying shell
+goto loop

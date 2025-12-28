@@ -1,0 +1,55 @@
+#!ipxe
+
+echo
+echo UEFI iPXE smart chainloader by Dzmitry Stremkouski (c) Mirantis. 2025.
+echo based on Aaron Young UEFI patch: https://github.com/ipxe/ipxe/pull/612
+echo
+echo 3,5,7 or 9 nics leads to pxe loop (attach dummy nic to activate it)
+echo otherwise enters hd loop
+echo Now your openstack can switch boot device from hd to pxe and back!
+echo
+
+echo trying nic8
+isset ${net8/mac} && goto nt || echo nic8 not available
+echo trying nic7
+isset ${net7/mac} && goto hb || echo nic7 not available
+echo trying nic6
+isset ${net6/mac} && goto nt || echo nic6 not available
+echo trying nic5
+isset ${net5/mac} && goto hb || echo nic5 not available
+echo trying nic4
+isset ${net4/mac} && goto nt || echo nic4 not available
+echo trying nic3
+isset ${net3/mac} && goto hb || echo nic3 not available
+echo trying nic2
+isset ${net2/mac} && goto nt || echo nic2 not available
+echo trying nic1
+isset ${net1/mac} && goto hb || echo nic1 not available
+echo trying nic0
+isset ${net0/mac} && goto nt || echo nic0 not available
+
+goto hb
+
+:hb
+echo Chainloading hd1
+sanboot --drive 1 || echo Boot from hd1 failed
+
+echo Chainloading hd2
+sanboot --drive 2 || echo Boot from hd2 failed
+
+echo Chainloading hd3
+sanboot --drive 3 || echo Boot from hd3 failed
+
+echo Chainloading hd0
+sanboot --drive 0 || echo Boot from hd0 failed
+
+echo Retrying chainload
+goto hb
+
+:nt
+echo Chainloading dhcp
+dhcp || echo DHCP failed
+autoboot || echo Autoboot failed
+
+echo Retrying chainload
+goto nt

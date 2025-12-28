@@ -1,0 +1,21 @@
+#!ipxe
+
+echo
+echo UEFI iPXE(hd) chainloader by Dzmitry Stemkouski (c) Mirantis. 2023.
+echo based on Aaron Young UEFI patch: https://github.com/ipxe/ipxe/pull/612
+
+:loop
+echo Chainloading hd1
+sanboot --drive 1 || echo Boot from hd1 failed
+
+echo Chainloading hd2
+sanboot --drive 2 || echo Boot from hd2 failed
+
+echo Chainloading hd3
+sanboot --drive 3 || echo Boot from hd3 failed
+
+echo Chainloading hd0
+sanboot --drive 0 || echo Boot from hd0 failed
+
+echo Retrying chainload
+goto loop

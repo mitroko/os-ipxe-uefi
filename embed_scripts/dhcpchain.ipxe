@@ -1,0 +1,13 @@
+#!ipxe
+
+echo
+echo UEFI iPXE(dhcp) chainloader by Dzmitry Stemkouski (c) Mirantis. 2023.
+echo based on Aaron Young UEFI patch: https://github.com/ipxe/ipxe/pull/612
+
+:loop
+echo Chainloading dhcp
+dhcp || echo DHCP failed
+autoboot || echo Autoboot failed
+
+echo Retrying chainload
+goto loop
